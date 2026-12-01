@@ -298,18 +298,12 @@
           }
         ],
         [
-          "Live taquero in place of / with the buffet: USD 25 per guest + 16% tax + 15% service (2 h, 2026)",
-          36918,
-          43072,
+          "Live taquero station: included per their proposal, not yet confirmed",
           0,
-          "2026 price from their sales team (Aug 24): in place of the included buffet. Their Nov 17 proposal lists a live taquero station with the dinner and no separate charge; not confirmed, so it stays counted here.",
-          "taquero_dreams",
-          {
-            "usd": [
-              2001,
-              2334.5
-            ]
-          }
+          0,
+          0,
+          "Their Nov 17 proposal lists it with the dinner at no separate charge. If it is extra: USD 25 per guest + 16% tax + 15% service (2026), about USD 1,868 for 56. Asked Nov 30.",
+          "taquero_dreams"
         ],
         [
           "Live band (salsa / norteño), 45 min: USD 2,800 + tax and service",
@@ -389,14 +383,6 @@
           0,
           "",
           "photo"
-        ],
-        [
-          "Lighting / lounge / misc rentals",
-          8000,
-          8000,
-          0,
-          "",
-          "extras"
         ],
         [
           "Tips (waiters, taqueros, bartenders)",

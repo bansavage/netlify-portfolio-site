@@ -4556,7 +4556,7 @@
       "status": "Sep 29: asked for a site visit. Oct 14: toured with the wedding sales coordinator. Oct 21: sent our setup and asked for pricing. Oct 24 (email): package inclusions (Secret Garden, Beyond Memorable), mariachi USD 900 + tax, versatile band USD 2,800 + tax for 45 min, DJ price sheet, extra hours USD 18 per guest per hour + tax + service plus a labor fee after 11 p.m., deposits USD 500 / 750, 80% paid 20 days before. Oct 24: asked for a written taquiza and buffet spec. Nov 11: Teams call set for Nov 13. Nov 13: plan set: palapa ceremony, Secret Garden reception, Mexican trio, live band, DJ, papel picado, about 50 guests. Nov 13 (email): sent our list and asked for room rates for November, January and February. Nov 17 (email): written proposal, estimate USD 19,194.72; a tiramisu cake would be USD 900 + tax + service for 50. Nov 17: asked about the palapa price, schedule, décor, bar, menu, music and papel picado. Nov 21 (email): palapa is USD 800 + tax + service, the USD 2,500 was their error; ceremony times 2:00, 4:00 or 5:30 p.m.; dinner usually starts 6–7 p.m.; cocktail hour covers open bar and appetizers, furniture is extra; they will keep answering the rest. Room rates not answered. Nov 30 (email): asked for an updated proposal for 56 guests until 2 a.m. (extra guests, late open bar, staff fee), and about the taquero with the buffet, the band service charge and room rates."
     },
     "quote": "Secret Garden package USD 7,749 for 40 + USD 112 per extra guest (+16% tax +15% service), includes reception in the Secret Garden, cocktail hour with Mexican trio (45 min), 3 h dinner and open bar, cake, minister, ceremony photos and video. Beyond Memorable USD 13,349 for 50–79 (needs 75 paid room nights). Palapa ceremony USD 800 + tax + 15% setup. Live taquero USD 25 per guest + tax + service for 2 h (2026). Versatile band USD 2,800 + tax for 45 min. DJ USD 2,000 for 5 h + USD 450 per extra hour (+tax +setup). Extra hours USD 18 per guest per hour + tax + service; labor fee USD 500 (31–60 guests) past 11 p.m. Our plan for 50 guests to 1 a.m. ≈ USD 22,800; to 3 a.m. ≈ USD 26,400. Proposal Nov 17 for November 2027 (Fri–Sun): package USD 7,749, palapa, cocktail hour with Mexican trio, 3 h dinner with live taquero station and open bar, band USD 2,800, DJ 7 h USD 2,900, papel picado USD 380; total USD 19,194.72 including a USD 2,500 palapa fee, corrected Nov 21 to USD 800 (total then about USD 16,927). That total covers the package's 40 guests and has no extra guests, no open bar after the 3 hours and no after-11 p.m. staff fee.",
-    "catch": "Everything goes through the resort (no outside food, drink, decorations or string lights; outside vendors pay USD 1,000 + tax each), the guest count locks 20 days out, and 80% of guests must stay at the resort. Their proposal total leaves out guests over 40, the late open bar and the staff fee; all are counted here, to 2 a.m. Room rates still unanswered.",
+    "catch": "Everything goes through the resort (no outside food, drink, decorations or string lights; outside vendors pay USD 1,000 + tax each), the guest count locks 20 days out, and 80% of guests must stay at the resort. Their proposal total leaves out guests over 40, the late open bar and the staff fee; all are counted here, to 2 a.m. Room rates still unanswered. The taquero is counted as included, as their proposal lists it, but they haven’t confirmed that. No extra lighting or lounge rentals counted.",
     "rows": [
       [
         "Secret Garden wedding package, Nov 2027 (Fri–Sun): USD 7,749 for 40 guests + USD 112 per extra guest (+16% tax +15% service on extras)",
@@ -4587,18 +4587,12 @@
         }
       ],
       [
-        "Live taquero in place of / with the buffet: USD 25 per guest + 16% tax + 15% service (2 h, 2026)",
-        36918,
-        43072,
+        "Live taquero station: included per their proposal, not yet confirmed",
         0,
-        "2026 price from their sales team (Aug 24): in place of the included buffet. Their Nov 17 proposal lists a live taquero station with the dinner and no separate charge; not confirmed, so it stays counted here.",
-        "taquero_dreams",
-        {
-          "usd": [
-            2001,
-            2334.5
-          ]
-        }
+        0,
+        0,
+        "Their Nov 17 proposal lists it with the dinner at no separate charge. If it is extra: USD 25 per guest + 16% tax + 15% service (2026), about USD 1,868 for 56. Asked Nov 30.",
+        "taquero_dreams"
       ],
       [
         "Live band (salsa / norteño), 45 min: USD 2,800 + tax and service",
@@ -4678,14 +4672,6 @@
         0,
         "",
         "photo"
-      ],
-      [
-        "Lighting / lounge / misc rentals",
-        8000,
-        8000,
-        0,
-        "",
-        "extras"
       ],
       [
         "Tips (waiters, taqueros, bartenders)",
