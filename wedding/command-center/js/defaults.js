@@ -82,7 +82,8 @@ export const DEFAULT_CONFIG = {
   couple: "Kyle & Daina",
   altDates: ["2027-11-06"], // other dates we would consider; any day can be the wedding date
   date: "2027-11-13",
-  guests: { invited: 125, expected: 70, low: 60, high: 80, plan: 75, teens: "16 and 13" }, // Oct 25, 2026: 125 invited, about half to two-thirds expected
+  rules: 56, // Kyle, Nov 30, 2026: 56 guests in total, and the couple pays for no rooms and no flights
+  guests: { invited: 125, expected: 56, low: 56, high: 56, plan: 56, teens: "16 and 13" },
   budget: { target: 20000, ceiling: 30000 },
   fx: 18.45, // the rate in use; set from fxMode at boot
   fxMode: "live", // live | atlas | manual
@@ -95,14 +96,14 @@ export const DEFAULT_CONFIG = {
   weights: { setting: 40, cost: 30, beds: 20, access: 10 }, // the couple's four tests, in their order (Oct 23)
   // Saltillo & Monterrey: a wedding near Daina's family, ranked on the venue itself, never rooms (Oct 27)
   norte: {
-    guests: { low: 90, plan: 110, high: 130 }, // more of the Saltillo family comes when it's a drive away
+    guests: { low: 56, plan: 56, high: 56 },
     weights: { setting: 70, cost: 30, near: 0 }, // Kyle, Oct 27: setting and cost only
     tacoRate: 800, // MXN a guest. Oct 29: a Saltillo taquero quoted MXN 80,000 for 100 (live trompos, salsas, tortillas)
   },
   weekend: {
     welcome: { on: true, pp: 700 },
     brunch: { on: true, pp: 350 },
-    rooms: { on: true, count: 4, nights: 3 },
+    rooms: { on: false, count: 4, nights: 3 },
     flights: { on: false, usd: 4000 },
   },
   vision: DEFAULT_VISION,

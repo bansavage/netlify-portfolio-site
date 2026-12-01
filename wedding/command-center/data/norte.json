@@ -8154,7 +8154,10 @@
           132090,
           0,
           "Listed per-guest price; confirm what it includes",
-          "venue"
+          "venue",
+          {
+            "56": 135000
+          }
         ],
         [
           "Live taquero station (pastor, arrachera, pollo)",

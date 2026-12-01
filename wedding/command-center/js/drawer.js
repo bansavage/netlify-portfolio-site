@@ -113,9 +113,10 @@ function bodyHTML(v, r) {
   if (v.setting_why || (v.facts_list && v.facts_list.length)) h += `<div class="catch"><b>What we found</b>${v.setting_why ? `<p>Setting ${esc(String(v.scores.setting))} of 5: ${esc(v.setting_why)}</p>` : ""}${v.facts_list && v.facts_list.length ? `<ul>${v.facts_list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`;
   if (r.plan) {
     const g = r.norte ? S.cfg.norte.guests : S.cfg.guests, c = S.cfg.budget.ceiling;
+    const one = g.low === g.high && g.low === g.plan; // a fixed guest count shows one price, not three
     const cell = (P, lab, plan) => `<div class="${P.usd > c ? "over" : ""}${plan ? " plan" : ""}"><span class="lab">${lab}</span><b>${k(P.usd)}${vbadge(r.v)}</b><small class="mx">${kMXN(P.mxn)}</small><small>${P.n} guests</small></div>`;
     const wk = (P, plan) => `<div class="${P.weekendUsd > c ? "over" : ""}${plan ? " plan" : ""}"><span class="lab">Weekend</span><b>${k(P.weekendUsd)}${vbadge(r.v)}</b><small class="mx">${kMXN(P.weekendMxn)}</small><small>${P.n} guests</small></div>`;
-    h += `<div><div class="prices">${cell(r.low, "Wedding day", false)}${cell(r.plan, "Wedding day", true)}${cell(r.high, "Wedding day", false)}${wk(r.low)}${wk(r.plan, true)}${wk(r.high)}</div>
+    h += `<div><div class="prices"${one ? ' style="grid-template-columns:1fr 1fr"' : ""}>${one ? cell(r.plan, "Wedding day", true) + wk(r.plan, true) : `${cell(r.low, "Wedding day", false)}${cell(r.plan, "Wedding day", true)}${cell(r.high, "Wedding day", false)}${wk(r.low)}${wk(r.plan, true)}${wk(r.high)}`}</div>
       <div style="margin-top:12px">${budgetBar(r.low.usd, r.high.usd)}<div class="bbar-legend"><span>$0</span><span>${k(S.cfg.budget.target)} target</span><span>${k(c)} ceiling</span></div></div></div>`;
     if (g.plan < g.low || g.plan > g.high) h += `<p class="muted" style="margin:-8px 0 0;font-size:12px">Pricing for ${g.plan} guests, outside your ${g.low}–${g.high} range.</p>`;
   }
@@ -155,7 +156,7 @@ function bodyHTML(v, r) {
   if (r.plan) {
     const g = S.cfg.guests;
     const opt = (id, n) => `<button type="button" data-n="${id}" aria-pressed="${costN === id}">${n}</button>`;
-    h += `<section class="dsec"><h3>Cost breakdown <span class="seg" role="group" aria-label="Guest count">${opt("low", g.low)}${opt("plan", g.plan)}${opt("high", g.high)}</span></h3><div data-costwrap>${costTable(r, costN)}</div>
+    h += `<section class="dsec"><h3>Cost breakdown <span class="seg" role="group" aria-label="Guest count">${g.low === g.high && g.low === g.plan ? opt("plan", g.plan) : `${opt("low", g.low)}${opt("plan", g.plan)}${opt("high", g.high)}`}</span></h3><div data-costwrap>${costTable(r, costN)}</div>
       <p class="muted" style="font-size:12px">Your vision lines come from the Brief and apply at every venue; edit them there or in the Budget tab.</p></section>`;
   }
   const links = [];

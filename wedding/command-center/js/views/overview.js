@@ -38,7 +38,7 @@ function heroHTML() {
     <div class="hero-l">
       <span class="eyebrow">The hunt · ${esc(d)}</span>
       <h2>${days} days to find <em>the place</em>.</h2>
-      <p>A symbolic wedding in Mexico for about <b>${g.low}–${g.high} guests</b>, with a <b>${k(b.target)}</b> (${kMXN(b.target * S.cfg.fx)}) target and a <b>${k(b.ceiling)}</b> (${kMXN(b.ceiling * S.cfg.fx)}) ceiling for the wedding day. Every price here is live: change the guest count, the vision or what matters most, and all ${app.venues.length} venues re-price and re-rank.</p>
+      <p>A symbolic wedding in Mexico for about <b>${g.low === g.high ? g.low : `${g.low}–${g.high}`} guests</b>, with a <b>${k(b.target)}</b> (${kMXN(b.target * S.cfg.fx)}) target and a <b>${k(b.ceiling)}</b> (${kMXN(b.ceiling * S.cfg.fx)}) ceiling for the wedding day. Every price here is live: change the guest count, the vision or what matters most, and all ${app.venues.length} venues re-price and re-rank.</p>
     </div>
     <div class="hero-r">
       <div class="hk accent"><span class="eyebrow">Fit the brief</span><b>${app.ev.viableCount}</b><small>of ${app.venues.length} venues · ${underTarget} under target</small></div>

@@ -176,7 +176,8 @@
         "Their email Oct 29",
         "venue"
       ]
-    ]
+    ],
+    "ruleOut": "You pay for no rooms: the wedding requires a 3-night buyout (US$7,260 before service and taxes) on top of the venue fee."
   },
   "ochil": {
     "stage": "quoted",
@@ -494,7 +495,7 @@
     "catch": "The MXN 130,000 + IVA garden price, own catering and the 4–5 a.m. end all require renting all the rooms: MXN 254,107.74 + IVA for 2 nights, NOT in the wedding-day price shown (guests could pay it). Only Nov 6, 2027 is left on weekends that season. The early-booking discount ended Nov 25. Never fully exclusive; no covered salon yet (restaurant or tents for rain).",
     "rows": [
       [
-        "Main garden (Jardín Susulá) for the dinner: MXN 130,000 + 16% IVA (their quote PDF, Nov 10)",
+        "Main garden (Jardín Susulá) for the dinner: MXN 130,000 + 16% IVA (their quote PDF, Nov 10) (only if guests take all the rooms)",
         150800,
         150800,
         1,
@@ -1185,7 +1186,8 @@
         "tips"
       ]
     ],
-    "catch": "Nov 13, 2027 not open (free Oct 24–Nov 6 and from Nov 20); the package food is a 3-course meal, not a taquiza"
+    "catch": "Nov 13, 2027 not open (free Oct 24–Nov 6 and from Nov 20); the package food is a 3-course meal, not a taquiza",
+    "ruleOut": "You pay for no rooms: the wedding requires renting the whole property for at least 3 nights (about US$14,850), with no event-only price."
   },
   "lacapilla_sma": {
     "stage": "quoted",
@@ -1533,7 +1535,8 @@
         "",
         "tips"
       ]
-    ]
+    ],
+    "ruleOut": "You pay for no rooms: the banquet is only sold inside a package of at least 25 rooms for 2 nights, with no event-only price."
   },
   "xalostoc": {
     "stage": "quoted",
@@ -2004,7 +2007,8 @@
       ]
     ],
     "catch": "Saturday rental alone is MXN 180,000 (Friday 130,000), before food; music ends at 2 a.m.",
-    "verified": true
+    "verified": true,
+    "bill_min": 1
   },
   "hacienda_los_olivos": {
     "stage": "quoted",
@@ -2052,7 +2056,10 @@
         21000,
         0,
         "Their email Oct 28: extra hour MXN 15,000 for 100 guests, never past 1 a.m.; scaled to 110 (about MXN 33,000). Sunset is about 6 p.m. in November, so a 7 p.m. start would be after dark",
-        "venue"
+        "venue",
+        {
+          "56": 30000
+        }
       ],
       [
         "Mariachi, cocktail hour (1 h)",
@@ -2113,7 +2120,8 @@
     ],
     "catch": "All-in package MXN 267,000 for 110 guests (food, open bar, DJ, staff, river or lawn ceremony); ends 1 a.m.; outside taquero only as a late-night snack; no covered space (rain tent MXN 45–65k extra)",
     "verified": true,
-    "end_src": "written"
+    "end_src": "written",
+    "bill_min": 100
   },
   "perote": {
     "stage": "asked",
@@ -2348,7 +2356,10 @@
         5280,
         1,
         "Their WhatsApp, Oct 29",
-        "venue"
+        "venue",
+        {
+          "56": 2688
+        }
       ],
       [
         "Live taquero station (pastor, arrachera, pollo)",
@@ -2446,7 +2457,8 @@
         "",
         "tips"
       ]
-    ]
+    ],
+    "bill_min": 150
   },
   "huerta_mil_amores": {
     "stage": "quoted",
@@ -2805,7 +2817,8 @@
         "",
         "tips"
       ]
-    ]
+    ],
+    "bill_min": 100
   },
   "bodegas_del_viento": {
     "stage": "asked",
@@ -3065,7 +3078,8 @@
       "whatsapp": "+52 844 362 6028",
       "sent": "2026-10-27",
       "status": "Oct 27: received our Saltillo template by mistake (the number was listed for Bodegas del Viento). 9:18 PM: replied with their 2027 rate sheet and asked which month. Oct 30 (WhatsApp): told them November 2027, date flexible, and that we’re reviewing and comparing venues. Oct 31 (WhatsApp): offered to book us a visit to the quinta next week. Nov 4 (WhatsApp): thanked them for the visit offer; we are still reviewing remotely and will write to schedule a visit once we have travel dates."
-    }
+    },
+    "bill_min": 100
   },
   "hacienda_1800": {
     "stage": "asked",
@@ -3663,7 +3677,10 @@
         194880,
         1,
         "Their package PDF shared Nov 3. 80+ guests MXN 2,300 pp. Extra hour MXN 400 pp. Diamante and Elite packages are higher tiers",
-        "venue"
+        "venue",
+        {
+          "56": 181888
+        }
       ],
       [
         "Live taquero station (pastor, arrachera, pollo)",
@@ -3933,11 +3950,11 @@
     "taq_txt": "All vendors are external: bring our own taqueros and buffet",
     "rows": [
       [
-        "Paquete Kaan Ac (2026 price, held for 2027): MXN 120,000 net without invoice (+IVA with factura); whole castle 3 p.m. to noon next day, no time limit",
-        120000,
-        120000,
+        "Garden package (Leonel & Berenguela): MXN 90,000, 6 h, photo session, couple's honeymoon suite",
+        90000,
+        90000,
         1,
-        "Their wedding package PDF (WhatsApp, Nov 9). Includes all 12 rooms (villas + suites, up to 34 people), breakfast for 34 the next morning, the chapel, and a 5 h photo session on another day; no extra-hour charge. MXN 120,000 is the net price without a factura; with a factura, IVA is added (MXN 139,200). The night before (all 12 rooms) is MXN 45,000. Smaller option: garden only for 6 h + honeymoon suite, MXN 90,000.",
+        "Their event-focused option, used because we pay for no rooms. Time past 6 h isn't priced. Paquete Kaan Ac (2026 price, held for 2027): MXN 120,000 net without invoice (+IVA with factura); whole castle 3 p.m. to noon next day, no time limit. Their wedding package PDF (WhatsApp, Nov 9). Includes all 12 rooms (villas + suites, up to 34 people), breakfast for 34 the next morning, the chapel, and a 5 h photo session on another day; no extra-hour charge. MXN 120,000 is the net price without a factura; with a factura, IVA is added (MXN 139,200). The night before (all 12 rooms) is MXN 45,000. Smaller option: garden only for 6 h + honeymoon suite, MXN 90,000.",
         "venue"
       ],
       [
@@ -4062,7 +4079,7 @@
       ]
     ],
     "verified": true,
-    "catch": "No covered space (gardens only), so a tent is needed for rain. Rooms sleep 34, so about half the guests stay in Valladolid; about 2 h from both Mérida and Cancún airports. A 2024 review reports power cuts and no signal in the rooms."
+    "catch": "Priced on the MXN 90,000 garden package (6 h); time past 6 h isn't priced or confirmed. The MXN 120,000 whole-castle package has no time limit but bundles 12 rooms. No covered space (gardens only), so a tent is needed for rain. Rooms sleep 34, so about half the guests stay in Valladolid; about 2 h from both Mérida and Cancún airports. A 2024 review reports power cuts and no signal in the rooms."
   },
   "oxholon": {
     "stage": "replied",
@@ -4396,11 +4413,11 @@
     "verified": true,
     "rows": [
       [
-        "Venue + 1 night package: whole hacienda, 10 suites for up to 30 guests, no time limit on events, host night included",
-        235000,
-        235000,
+        "Venue only, up to 12 h: MXN 185,000",
+        185000,
+        185000,
         1,
-        "Their BODAS 2027 PDF (WhatsApp, Oct 29). Venue only MXN 185,000 (12 h); + 2 nights 290,000; + 3 nights 325,000. 25% holds the date, balance 30 days before; 20% off the venue May–Sep. IVA not stated",
+        "Used because we pay for no rooms. Venue + 1 night package: whole hacienda, 10 suites for up to 30 guests, no time limit on events, host night included. Their BODAS 2027 PDF (WhatsApp, Oct 29). Venue only MXN 185,000 (12 h); + 2 nights 290,000; + 3 nights 325,000. 25% holds the date, balance 30 days before; 20% off the venue May–Sep. IVA not stated",
         "venue"
       ],
       [
@@ -4516,7 +4533,7 @@
         "tips"
       ]
     ],
-    "catch": "Venue + 1 night is MXN 235,000 before food; rooms sleep only 30"
+    "catch": "Venue only MXN 185,000 before food; rooms are optional and sleep only 30"
   },
   "chichisuarez": {
     "stage": "asked",
@@ -4547,7 +4564,13 @@
         225666,
         1,
         "Includes Secret Garden reception (required for this package), symbolic minister or Mayan shaman, on-site coordinator, cocktail hour (4 hors d’oeuvres), 3 h dinner with open bar (buffet over 50 guests), cake and sparkling wine, live Mexican trio for 45 min at cocktail hour, bouquet and boutonnieres, 50 photos and album, ceremony video, hair and makeup for one, couples spa treatment. Base price in their Nov 17 proposal for November 2027; the proposal's total adds no tax or service to it. Deposit USD 500.",
-        "venue"
+        "venue",
+        {
+          "usd": [
+            10737.16,
+            12231.24
+          ]
+        }
       ],
       [
         "Tulum Beach Palapa for the ceremony: USD 800 + 16% tax + 15% setup",
@@ -4555,7 +4578,13 @@
         19690,
         1,
         "Covered palapa over the beach, up to 130 for a ceremony; curfew 10 p.m.; fee not refunded if moved for weather. The Nov 17 proposal said USD 2,500 by mistake; corrected to USD 800 on Nov 21.",
-        "venue"
+        "venue",
+        {
+          "usd": [
+            1067.2,
+            1067.2
+          ]
+        }
       ],
       [
         "Live taquero in place of / with the buffet: USD 25 per guest + 16% tax + 15% service (2 h, 2026)",
@@ -4563,7 +4592,13 @@
         43072,
         0,
         "2026 price from their sales team (Aug 24): in place of the included buffet. Their Nov 17 proposal lists a live taquero station with the dinner and no separate charge; not confirmed, so it stays counted here.",
-        "taquero_dreams"
+        "taquero_dreams",
+        {
+          "usd": [
+            2001,
+            2334.5
+          ]
+        }
       ],
       [
         "Live band (salsa / norteño), 45 min: USD 2,800 + tax and service",
@@ -4571,7 +4606,13 @@
         68914,
         1,
         "Nov 17 proposal: the line says + 16% tax, but its total also adds 15% service; counted as in the total (USD 3,735).",
-        "band_dreams"
+        "band_dreams",
+        {
+          "usd": [
+            3735.2,
+            3735.2
+          ]
+        }
       ],
       [
         "Resort DJ with MC, 7 h (7 p.m.–2 a.m.): USD 2,000 for 5 h + 2 × USD 450 (+16% tax +15% setup)",
@@ -4579,7 +4620,13 @@
         71376,
         1,
         "In their Nov 17 proposal: DJ 7 hours USD 2,900 + 16% tax + 15% service. Outside DJs pay a USD 1,000 + tax vendor fee.",
-        "dj_dreams"
+        "dj_dreams",
+        {
+          "usd": [
+            3868.6,
+            3868.6
+          ]
+        }
       ],
       [
         "Late open bar 10 p.m.–2 a.m.: USD 18 per guest per hour + 16% tax + 15% service",
@@ -4587,7 +4634,13 @@
         124046,
         1,
         "Only the Secret Garden, Dreams Garden and ballroom can go past 11 p.m.",
-        "bar_late"
+        "bar_late",
+        {
+          "usd": [
+            5762.88,
+            6723.36
+          ]
+        }
       ],
       [
         "Staff fee for going past 11 p.m.: USD 500 (31–60 guests) / USD 700 (61–90) + 16% tax + 15% service",
@@ -4595,7 +4648,14 @@
         17229,
         1,
         "Their labor-fee table; reads as charged once",
-        "labor"
+        "labor",
+        {
+          "56": 667,
+          "usd": [
+            667,
+            933.8
+          ]
+        }
       ],
       [
         "Outside photographer vendor fee: USD 1,000 + 16% tax",
@@ -4603,7 +4663,13 @@
         21402,
         1,
         "Package photos cover the ceremony only; a full-day outside photographer pays this fee on top of their own price",
-        "vendor_fee"
+        "vendor_fee",
+        {
+          "usd": [
+            1160,
+            1160
+          ]
+        }
       ],
       [
         "Photographer (8-10 h)",
@@ -4635,12 +4701,21 @@
         9353,
         1,
         "Nov 17 proposal",
-        "decor_dreams"
+        "decor_dreams",
+        {
+          "usd": [
+            506.92,
+            506.92
+          ]
+        }
       ]
     ],
     "end": "02:00",
     "end_h": 2,
     "taq_label": "House taquiza",
     "taq_txt": "Live taquero through the resort only (USD 25 per guest, 2026); no outside food or drink"
+  },
+  "niku": {
+    "ruleOut": "You pay for no rooms: the wedding requires a 4-night villa rental."
   }
 }

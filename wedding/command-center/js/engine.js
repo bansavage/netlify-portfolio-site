@@ -30,7 +30,9 @@ export function priceVenue(v, cfg, n, state) {
   const seen = new Set();
   const quote = state && state.quote > 0 ? +state.quote : 0;
 
-  for (const [label, a60, a70, firm, note, cat] of v.rows) {
+  // a package billed for at least bill_min guests; `exact` holds a step price at one guest count (and `usd`, the 60/70 prices in dollars)
+  const bn = Math.max(n, v.bill_min || 0);
+  for (const [label, a60, a70, firm, note, cat, exact] of v.rows) {
     if (cat === "contingency") continue;
     if (STD_KEYS.includes(cat)) {
       seen.add(cat);
@@ -39,7 +41,11 @@ export function priceVenue(v, cfg, n, state) {
       lines.push({ label: c.title, detail: c.text, cat, amt: cardAmount(c, n), kind: "vision", card: c.id });
       continue;
     }
-    const amt = Math.max(0, Math.round(a60 + (a70 - a60) * t));
+    const tt = firm ? (bn - 60) / 10 : t;
+    // prices quoted in dollars follow the exchange rate in use; everything else is pesos
+    const [b60, b70] = exact && exact.usd ? exact.usd.map((u) => u * cfg.fx) : [a60, a70];
+    const step = exact && exact[n] != null ? exact[n] * (exact.usd ? cfg.fx : 1) : null;
+    const amt = Math.max(0, Math.round(step != null ? step : b60 + (b70 - b60) * tt));
     const kind = firm ? "quote" : RULE_KEYS.includes(cat) ? "rule" : "venue";
     lines.push({ label, note, cat, amt, kind, firm: !!firm, perGuest: a60 !== a70 });
   }
@@ -209,7 +215,7 @@ export function evaluateNorte(venues, cfg, store = {}) {
       res.status = "out";
       res.soft = true;
       res.why = `Holds up to ${v.cap_max} guests; you're planning for ${G.plan}.`;
-    } else if (v.cap_min && v.cap_min > G.high) {
+    } else if (v.cap_min && !v.bill_min && v.cap_min > G.high) {
       res.status = "out";
       res.soft = true;
       res.why = `Needs at least ${v.cap_min} guests; your high end is ${G.high}.`;

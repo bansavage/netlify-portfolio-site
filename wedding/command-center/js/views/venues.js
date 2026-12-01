@@ -77,7 +77,7 @@ function dots(n) { let s = ""; for (let i = 1; i <= 5; i++) s += `<i class="${n 
 function rowHTML(r) {
   const v = r.v, st = S.venues[v.key] || {};
   const c = S.cfg.budget.ceiling;
-  const day = r.plan ? `<div class="money${r.high.usd > c ? " over" : ""}" title="${r.low.n}–${r.high.n} guests: ${k(r.low.usd)}–${k(r.high.usd)} · ${kMXN(r.low.mxn)}–${kMXN(r.high.mxn)}"><b>${k(r.plan.usd)}${vbadge(r.v)}</b><small>${kMXN(r.plan.mxn)}</small></div>` : `<span class="muted">${r.status === "wild" ? "Quote needed" : "—"}</span>`;
+  const day = r.plan ? `<div class="money${r.high.usd > c ? " over" : ""}" title="${r.low.n === r.high.n ? r.low.n : `${r.low.n}–${r.high.n}`} guests: ${k(r.low.usd)}${r.low.n === r.high.n ? "" : `–${k(r.high.usd)}`} · ${kMXN(r.low.mxn)}–${kMXN(r.high.mxn)}"><b>${k(r.plan.usd)}${vbadge(r.v)}</b><small>${kMXN(r.plan.mxn)}</small></div>` : `<span class="muted">${r.status === "wild" ? "Quote needed" : "—"}</span>`;
   const wk = r.plan ? `<div class="money${r.plan.weekendUsd > c ? " over" : ""}"><b>${k(r.plan.weekendUsd)}${vbadge(r.v)}</b><small>${kMXN(r.plan.weekendMxn)}</small></div>` : "";
   const rk = (r.status === "top" ? pinHTML(r) : r.rank ? `<span class="num muted">${r.rank}</span>` : pinHTML(r)) + (r.norte ? `<small class="trk" title="Ranked and priced on the Saltillo tab, for ${S.cfg.norte.guests.plan} guests">Saltillo</small>` : "");
   const stage = st.stage || "none";

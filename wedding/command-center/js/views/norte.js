@@ -21,7 +21,7 @@ const capTxt = (v) => (v.cap_min && v.cap_max ? `${v.cap_min}–${v.cap_max}` : 
 function rowHTML(r) {
   const v = r.v, st = S.venues[v.key] || {};
   const c = S.cfg.budget.ceiling;
-  const day = r.plan ? `<div class="money${r.high.usd > c ? " over" : ""}" title="${r.low.n}–${r.high.n} guests: ${k(r.low.usd)}–${k(r.high.usd)}"><b>${k(r.plan.usd)}${vbadge(v)}</b><small>${kMXN(r.plan.mxn)}</small></div>` : `<span class="muted">${r.status === "wild" ? "Quote needed" : "—"}</span>`;
+  const day = r.plan ? `<div class="money${r.high.usd > c ? " over" : ""}" title="${r.low.n === r.high.n ? r.low.n : `${r.low.n}–${r.high.n}`} guests: ${k(r.low.usd)}${r.low.n === r.high.n ? "" : `–${k(r.high.usd)}`}"><b>${k(r.plan.usd)}${vbadge(v)}</b><small>${kMXN(r.plan.mxn)}</small></div>` : `<span class="muted">${r.status === "wild" ? "Quote needed" : "—"}</span>`;
   const rk = r.status === "top" ? pinHTML(r) : r.rank ? `<span class="num muted">${r.rank}</span>` : pinHTML(r);
   const stage = st.stage || "none";
   return `<tr data-key="${esc(v.key)}" class="${app.activeKey === v.key ? "is-active" : ""}${r.status === "out" ? " dim" : ""}">
@@ -90,7 +90,7 @@ export const norte = {
     el.innerHTML = `<div class="wrap">
       <div class="sec-h"><div><span class="eyebrow">Saltillo &amp; Monterrey</span><h2>Near <em>the family</em></h2><p>A wedding a drive from Daina's family in Saltillo. Guests sleep at home or in town, so rooms don't count here: venues rank on their setting first, then the all-in cost, then the drive from Saltillo. Same vision, budget and must-haves as the rest of the Command Center; its own guest count.</p></div></div>
       <div class="brief-grid" style="margin-bottom:18px">
-        <section class="card pad"><h3>Guests</h3><p class="lede">More of the family comes when it's a drive away.</p>${guestsHTML()}</section>
+        <section class="card pad"><h3>Guests</h3><p class="lede">The guest count for this tab.</p>${guestsHTML()}</section>
         <section class="card pad"><h3>What matters here</h3><p class="lede">The venue first. No beds on site in the score.</p><div class="weights" id="nWeights">${weightsHTML()}</div></section>
       </div>
       <div class="impact" id="nSum" style="margin-bottom:14px"></div>

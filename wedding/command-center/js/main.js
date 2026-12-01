@@ -109,7 +109,9 @@ function guestsCtl() {
   const g = () => (S.ui.tab === "norte" ? S.cfg.norte.guests : S.cfg.guests);
   const sync = () => { num.textContent = g().plan; };
   const step = (d) => {
-    g().plan = Math.max(10, Math.min(600, g().plan + d));
+    const G = g(), fixed = G.low === G.high && G.low === G.plan;
+    G.plan = Math.max(10, Math.min(600, G.plan + d));
+    if (fixed) G.low = G.high = G.plan; // one fixed guest count: the ceiling check moves with it
     sync();
     commit("cfg");
   };
@@ -225,6 +227,7 @@ async function boot() {
       // what they told us can override the listing's end time, or fail the brief outright
       if (ib.end) { v.end = ib.end; v.end_h = ib.end_h; v.end_src = "written"; }
       if (ib.taq_label) { v.taq_label = ib.taq_label; v.taq_txt = ib.taq_txt || v.taq_txt; }
+      if (ib.bill_min) v.bill_min = ib.bill_min;
       if (ib.ruleOut) { v.status = "out"; v.reason = ib.ruleOut; }
       // start the stage where the emails left it, once; after that it's the couple's to change
       const st = S.venues[v.key];

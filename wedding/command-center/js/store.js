@@ -49,6 +49,17 @@ function bumpGuests(cfg) {
   if (g && g.invited === 91 && g.expected === 57 && g.low === 60 && g.high === 70 && g.plan === 65) cfg.guests = { ...clone(DEFAULT_CONFIG.guests), teens: g.teens };
 }
 
+// Kyle, Nov 30, 2026: 56 guests in total everywhere, no rooms and no flights paid by the couple.
+// Every saved brief moves to this once; later edits stick.
+function fiftySix(cfg, saved) {
+  if (saved && saved.rules === 56) return;
+  cfg.guests = { ...cfg.guests, expected: 56, low: 56, high: 56, plan: 56 };
+  cfg.norte.guests = { low: 56, plan: 56, high: 56 };
+  cfg.weekend.rooms.on = false;
+  cfg.weekend.flights.on = false;
+  cfg.rules = 56;
+}
+
 // the first Saltillo weights (60 / 30 / 10) moved to 70 / 30 / 0 on Oct 27; untouched briefs follow
 function bumpNorteWeights(cfg) {
   const w = cfg && cfg.norte && cfg.norte.weights;
@@ -78,6 +89,7 @@ function load() {
     bumpGuests(s.cfg);
     bumpNorteWeights(s.cfg);
     partialBar(s.cfg);
+    fiftySix(s.cfg, d.cfg);
     if (!Array.isArray(s.cfg.vision) || !s.cfg.vision.length) s.cfg.vision = clone(DEFAULT_CONFIG.vision);
     s.venues = d.venues || {};
     s.vendors = d.vendors || {};
@@ -143,6 +155,7 @@ export function importState(text) {
   S.cfg = merge(clone(DEFAULT_CONFIG), d.cfg || {});
   migrateDates(S.cfg, d.cfg);
   dropTaqWeight(S.cfg);
+  fiftySix(S.cfg, d.cfg);
   if (!Array.isArray(S.cfg.vision) || !S.cfg.vision.length) S.cfg.vision = clone(DEFAULT_CONFIG.vision);
   S.venues = d.venues || {};
   S.vendors = d.vendors || {};
