@@ -241,8 +241,8 @@
       "ap": "CUN",
       "drive": 90,
       "type": "resort",
-      "end": "03:00",
-      "end_h": 3,
+      "end": "02:00",
+      "end_h": 2,
       "end_src": "written",
       "taq_label": "House taquiza",
       "taq_txt": "Live taquero through the resort only (USD 25 per guest, 2026); no outside food or drink",
@@ -267,14 +267,14 @@
         "80% of guests must stay at the resort; others pay USD 60 for a pass",
         "Guest count locks 20 days before"
       ],
-      "reason": "Visited Oct 14, 2026; packages and prices from Lidise’s emails and the Paradise Weddings quote.",
+      "reason": "Visited Oct 14, 2026; packages and prices from the resort’s emails, its Nov 17 proposal and the Paradise Weddings quote.",
       "rows": [
         [
-          "Secret Garden wedding package: USD 7,749 for 40 guests + USD 112 per extra guest (+16% tax +15% service on extras)",
+          "Secret Garden wedding package, Nov 2027 (Fri–Sun): USD 7,749 for 40 guests + USD 112 per extra guest (+16% tax +15% service on extras)",
           198101,
           225666,
           1,
-          "Includes Secret Garden reception (required for this package), symbolic minister or Mayan shaman, on-site coordinator, cocktail hour (4 hors d’oeuvres), 3 h dinner with open bar (buffet over 50 guests), cake and sparkling wine, live Mexican trio for 45 min at cocktail hour, bouquet and boutonnieres, 50 photos and album, ceremony video, hair and makeup for one, couples spa treatment. Base price from the Paradise Weddings quote; whether it already includes tax and service is unconfirmed. Deposit USD 500.",
+          "Includes Secret Garden reception (required for this package), symbolic minister or Mayan shaman, on-site coordinator, cocktail hour (4 hors d’oeuvres), 3 h dinner with open bar (buffet over 50 guests), cake and sparkling wine, live Mexican trio for 45 min at cocktail hour, bouquet and boutonnieres, 50 photos and album, ceremony video, hair and makeup for one, couples spa treatment. Base price in their Nov 17 proposal for November 2027; the proposal's total adds no tax or service to it. Deposit USD 500.",
           "venue"
         ],
         [
@@ -282,7 +282,7 @@
           19690,
           19690,
           1,
-          "Covered palapa over the beach, up to 130 for a ceremony; curfew 10 p.m.; fee not refunded if moved for weather",
+          "Covered palapa over the beach, up to 130 for a ceremony; curfew 10 p.m.; fee not refunded if moved for weather. The Nov 17 proposal said USD 2,500 by mistake; corrected to USD 800 on Nov 21.",
           "venue"
         ],
         [
@@ -290,15 +290,15 @@
           36918,
           43072,
           0,
-          "Lidise’s Aug 24 email: in place of the included buffet; whether it can run alongside the buffet, and the 2027 price, not confirmed",
+          "2026 price from their sales team (Aug 24): in place of the included buffet. Their Nov 17 proposal lists a live taquero station with the dinner and no separate charge; not confirmed, so it stays counted here.",
           "taquero_dreams"
         ],
         [
-          "Live band (versatile: salsa, norteño), 45 min: USD 2,800 + 16% tax",
-          59926,
-          59926,
+          "Live band (salsa / norteño), 45 min: USD 2,800 + tax and service",
+          68914,
+          68914,
           1,
-          "Their Oct 24 email (2026 price); garden rules limit norteño to 10 p.m.",
+          "Nov 17 proposal: the line says + 16% tax, but its total also adds 15% service; counted as in the total (USD 3,735).",
           "band_dreams"
         ],
         [
@@ -306,7 +306,7 @@
           71376,
           71376,
           1,
-          "Their Oct 24 price sheet (2026). Outside DJs pay a USD 1,000 + tax vendor fee.",
+          "In their Nov 17 proposal: DJ 7 hours USD 2,900 + 16% tax + 15% service. Outside DJs pay a USD 1,000 + tax vendor fee.",
           "dj_dreams"
         ],
         [
@@ -342,14 +342,6 @@
           "photo"
         ],
         [
-          "Decor: papel picado + candles",
-          10000,
-          10000,
-          0,
-          "",
-          "decor"
-        ],
-        [
           "Lighting / lounge / misc rentals",
           8000,
           8000,
@@ -364,13 +356,21 @@
           0,
           "",
           "tips"
+        ],
+        [
+          "Papel picado in the Secret Garden: USD 380 + 16% tax + 15% service",
+          9353,
+          9353,
+          1,
+          "Nov 17 proposal",
+          "decor_dreams"
         ]
       ],
       "photos_url": "https://www.instagram.com/dreamstulum/",
       "src": [
         "https://www.instagram.com/dreamstulum/"
       ],
-      "nextstep": "Teams call Nov 13: confirm tax on base price, 3 a.m. in writing, taquero with the buffet, papel picado price"
+      "nextstep": "Get a corrected proposal for our guest count: extra guests, late open bar, staff fee, taquero, room rates"
     }
   ]
 }
