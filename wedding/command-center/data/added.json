@@ -298,11 +298,11 @@
           }
         ],
         [
-          "Live taquero station: included per their proposal, not yet confirmed",
+          "Live taquero station: in the dinner, no separate charge (their Dec 4 proposal)",
           0,
           0,
           0,
-          "Their Nov 17 proposal lists it with the dinner at no separate charge. If it is extra: USD 25 per guest + 16% tax + 15% service (2026), about USD 1,868 for 56. Asked Nov 30.",
+          "Listed under the 3 h reception dinner in both proposals with no price; whether it runs alongside the full buffet isn't stated. If it were extra: USD 25 per guest + tax + service (2026).",
           "taquero_dreams"
         ],
         [
@@ -310,7 +310,7 @@
           68914,
           68914,
           1,
-          "Nov 17 proposal: the line says + 16% tax, but its total also adds 15% service; counted as in the total (USD 3,735).",
+          "Dec 4 proposal: the line says + 16% tax, but its total adds 15% service too (USD 3,735).",
           "band_dreams",
           {
             "usd": [
@@ -320,16 +320,16 @@
           }
         ],
         [
-          "Resort DJ with MC, 7 h (7 p.m.–2 a.m.): USD 2,000 for 5 h + 2 × USD 450 (+16% tax +15% setup)",
-          71376,
-          71376,
+          "Resort DJ with MC, 6 h: USD 2,450 + 16% tax + 15% service",
+          60300,
+          60300,
           1,
-          "In their Nov 17 proposal: DJ 7 hours USD 2,900 + 16% tax + 15% service. Outside DJs pay a USD 1,000 + tax vendor fee.",
+          "Their Dec 4 proposal for 56 guests (6 h: reception 7–10 p.m. plus 3 more hours). Outside DJs pay a USD 1,000 + tax vendor fee.",
           "dj_dreams",
           {
             "usd": [
-              3868.6,
-              3868.6
+              3268.3,
+              3268.3
             ]
           }
         ],
@@ -338,7 +338,7 @@
           106325,
           124046,
           1,
-          "Only the Secret Garden, Dreams Garden and ballroom can go past 11 p.m.",
+          "Dec 4 proposal: 4 extra hours at USD 18 + tax + service per guest per hour, USD 5,378.69 for 56. Only the Secret Garden, Dreams Garden and ballroom can go past 11 p.m.",
           "bar_late",
           {
             "usd": [
@@ -352,7 +352,7 @@
           12306,
           17229,
           1,
-          "Their labor-fee table; reads as charged once",
+          "Dec 4 proposal: USD 667 for 56 guests after 11 p.m.",
           "labor",
           {
             "56": 667,
