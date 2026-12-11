@@ -60,8 +60,8 @@ export function parseHours(text) {
 // The atlas's base stack, written as vision lines. `key` ties a line to the matching
 // standard row in each venue's pricing; lines without a key are add-ons priced at every venue.
 export const DEFAULT_VISION = [
-  { id: "v-buffet", key: "buffet", cat: "caterer", title: "Mexican buffet", text: "Mexican food served buffet-style in clay cazuelas, with furniture and waiters. No plated service, no silver chafing dishes.", unit: "guest", rate: 750, qty: 1, on: true },
-  { id: "v-taco", key: "taco", cat: "taquero", title: "Live taquero station", text: "Taqueros cooking to order in front of guests: al pastor on the trompo, arrachera and pollo.", unit: "guest", rate: 150, qty: 1, on: true },
+  { id: "v-buffet", key: "buffet", cat: "caterer", title: "Street-food sides", text: "A few Mexican street-food sides next to the tacos, such as esquites and papas. Not a full buffet, no plated service.", unit: "guest", rate: 150, qty: 1, on: true },
+  { id: "v-taco", key: "taco", cat: "taquero", title: "Taquiza with live taqueros (the main)", text: "Tacos are the main course: taqueros cooking to order (al pastor on the trompo, arrachera, pollo) and guests go back for as many as they like. Priced from a Saltillo taquero quote (MXN 80,000 for 100).", unit: "guest", rate: 800, stationRate: 150, qty: 1, on: true },
   { id: "v-bar", key: "bar", cat: "bar", title: "Partial open bar", text: "Select wines, beers and a few signature cocktails, with our own alcohol and hired bartenders. No full spirits list.", unit: "guest", rate: 250, qty: 1, on: true }, // Kyle, Oct 27: partial bar; MXN 220–280 a guest for 7 hours
   { id: "v-mariachi", key: "mariachi", cat: "mariachi", title: "Mariachi", text: "Mariachi at the cocktail hour, 1 hour.", unit: "hour", rate: 6000, qty: 1, on: true },
   { id: "v-band", key: "band", cat: "band", title: "Live band", text: "Live band for the first part of the reception.", unit: "flat", rate: 25000, qty: 1, on: true },
@@ -82,7 +82,8 @@ export const DEFAULT_CONFIG = {
   couple: "Kyle & Daina",
   altDates: ["2027-11-06"], // other dates we would consider; any day can be the wedding date
   date: "2027-11-13",
-  rules: 56, // Kyle, Nov 30, 2026: 56 guests in total, and the couple pays for no rooms and no flights
+  rules: 56,
+  tacosMain: 1, // Kyle, Nov 30, 2026: 56 guests in total, and the couple pays for no rooms and no flights
   guests: { invited: 125, expected: 56, low: 56, high: 56, plan: 56, teens: "16 and 13" },
   budget: { target: 20000, ceiling: 30000 },
   fx: 18.45, // the rate in use; set from fxMode at boot
@@ -98,7 +99,8 @@ export const DEFAULT_CONFIG = {
   norte: {
     guests: { low: 56, plan: 56, high: 56 },
     weights: { setting: 70, cost: 30, near: 0 }, // Kyle, Oct 27: setting and cost only
-    tacoRate: 800, // MXN a guest. Oct 29: a Saltillo taquero quoted MXN 80,000 for 100 (live trompos, salsas, tortillas)
+    tacoRate: 0, // MXN a guest; superseded by tacoFlatUsd
+    tacoFlatUsd: 2000, // Kyle, Dec 11, 2026: his favorite Saltillo taqueros cater the whole taquiza for about US$2,000
   },
   weekend: {
     welcome: { on: true, pp: 700 },

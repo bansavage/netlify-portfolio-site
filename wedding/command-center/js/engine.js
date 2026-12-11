@@ -29,6 +29,8 @@ export function priceVenue(v, cfg, n, state) {
   const lines = [];
   const seen = new Set();
   const quote = state && state.quote > 0 ? +state.quote : 0;
+  // a venue that serves its own dinner (no buffet line of its own) only needs tacos as an extra station
+  const ownFood = !v.rows.some((r) => r[5] === "buffet");
 
   // a package billed for at least bill_min guests; `exact` holds a step price at one guest count (and `usd`, the 60/70 prices in dollars)
   const bn = Math.max(n, v.bill_min || 0);
@@ -38,7 +40,8 @@ export function priceVenue(v, cfg, n, state) {
       seen.add(cat);
       const c = byKey.get(cat);
       if (!c || !c.on) { lines.push({ label: c ? c.title : label, cat, amt: 0, kind: "off" }); continue; }
-      lines.push({ label: c.title, detail: c.text, cat, amt: cardAmount(c, n), kind: "vision", card: c.id });
+      const station = cat === "taco" && ownFood && c.unit === "guest" && +c.stationRate > 0;
+      lines.push({ label: station ? "Taco station with their dinner" : c.title, detail: station ? `Their package covers the dinner, so tacos are an extra station here (MXN ${c.stationRate} a guest).` : c.text, cat, amt: station ? cardAmount({ ...c, rate: c.stationRate }, n) : cardAmount(c, n), kind: "vision", card: c.id });
       continue;
     }
     const tt = firm ? (bn - 60) / 10 : t;
@@ -193,7 +196,8 @@ export function evaluateNorte(venues, cfg, store = {}) {
   // rooms never count here, so the weekend total leaves covered rooms out
   const ncfg = { ...cfg, guests: { ...cfg.guests, ...G }, weekend: { ...cfg.weekend, rooms: { ...cfg.weekend.rooms, on: false } } };
   // the taquero line uses the local quote here; the destination track keeps its own rate
-  if (+N.tacoRate > 0) ncfg.vision = cfg.vision.map((c) => (c.key === "taco" && c.unit === "guest" ? { ...c, rate: +N.tacoRate, text: c.text + " Priced from a Saltillo taquero's quote." } : c));
+  if (+N.tacoFlatUsd > 0) ncfg.vision = cfg.vision.map((c) => (c.key === "taco" ? { ...c, unit: "flat", qty: 1, rate: Math.round(+N.tacoFlatUsd * cfg.fx), text: "Your favorite Saltillo taqueros cater the taquiza, about US$" + Number(N.tacoFlatUsd).toLocaleString("en-US") + " for the night." } : c));
+  else if (+N.tacoRate > 0) ncfg.vision = cfg.vision.map((c) => (c.key === "taco" && c.unit === "guest" ? { ...c, rate: +N.tacoRate, text: c.text + " Priced from a Saltillo taquero's quote." } : c));
   const wsum = NORTE_KEYS.reduce((s, k) => s + (+W[k] || 0), 0) || 1;
   const out = new Map();
   const viable = [];

@@ -60,6 +60,21 @@ function fiftySix(cfg, saved) {
   cfg.rules = 56;
 }
 
+// Kyle, Dec 11, 2026: tacos are the main course with a few street-food sides, not a buffet with a
+// taco station; his Saltillo taqueros cost about US$2,000 flat. Untouched cards follow once.
+function tacosMain(cfg, saved) {
+  if (saved && saved.tacosMain) return;
+  const v = Array.isArray(cfg.vision) ? cfg.vision : [];
+  const pick = (id) => DEFAULT_CONFIG.vision.find((x) => x.id === id);
+  for (const [id, old] of [["v-buffet", 750], ["v-taco", 150]]) {
+    const c = v.find((x) => x.id === id), d = pick(id);
+    if (c && d && +c.rate === old && c.unit === "guest") Object.assign(c, { title: d.title, text: d.text, rate: d.rate });
+    if (c && d && d.stationRate && c.stationRate == null) c.stationRate = d.stationRate;
+  }
+  if (cfg.norte && !(+cfg.norte.tacoFlatUsd > 0)) cfg.norte.tacoFlatUsd = DEFAULT_CONFIG.norte.tacoFlatUsd;
+  cfg.tacosMain = 1;
+}
+
 // the first Saltillo weights (60 / 30 / 10) moved to 70 / 30 / 0 on Oct 27; untouched briefs follow
 function bumpNorteWeights(cfg) {
   const w = cfg && cfg.norte && cfg.norte.weights;
@@ -90,6 +105,7 @@ function load() {
     bumpNorteWeights(s.cfg);
     partialBar(s.cfg);
     fiftySix(s.cfg, d.cfg);
+    tacosMain(s.cfg, d.cfg);
     if (!Array.isArray(s.cfg.vision) || !s.cfg.vision.length) s.cfg.vision = clone(DEFAULT_CONFIG.vision);
     s.venues = d.venues || {};
     s.vendors = d.vendors || {};
@@ -156,6 +172,7 @@ export function importState(text) {
   migrateDates(S.cfg, d.cfg);
   dropTaqWeight(S.cfg);
   fiftySix(S.cfg, d.cfg);
+  tacosMain(S.cfg, d.cfg);
   if (!Array.isArray(S.cfg.vision) || !S.cfg.vision.length) S.cfg.vision = clone(DEFAULT_CONFIG.vision);
   S.venues = d.venues || {};
   S.vendors = d.vendors || {};
