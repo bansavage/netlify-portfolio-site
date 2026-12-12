@@ -1,3 +1,6 @@
 # Keep the private workout tracker out of search results (assets included).
 /gym/*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/gym/manifest.webmanifest
+  Content-Type: application/manifest+json
