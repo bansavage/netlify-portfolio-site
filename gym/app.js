@@ -739,6 +739,28 @@
     if (input) input.focus();
   };
 
+  // Destructive buttons ask for a second tap rather than a native confirm dialog,
+  // which some browsers and embedded views suppress (answering "Cancel").
+  let armed = null;
+  let armedT = null;
+
+  const disarm = () => {
+    clearTimeout(armedT);
+    if (armed && armed.isConnected) { armed.textContent = armed.dataset.label; armed.classList.remove('armed'); }
+    armed = null;
+  };
+
+  const confirmTap = (b, label) => {
+    if (armed === b) { clearTimeout(armedT); armed = null; return true; }
+    disarm();
+    armed = b;
+    b.dataset.label = b.textContent;
+    b.textContent = label;
+    b.classList.add('armed');
+    armedT = setTimeout(disarm, 4000);
+    return false;
+  };
+
   const startSession = (w) => {
     // one live session at a time: close any other that is still open
     for (const s of db.sessions.slice()) {
@@ -835,17 +857,17 @@
     up({ ex }) { move(ex, -1); },
     down({ ex }) { move(ex, 1); },
 
-    'del-ex'({ ex }) {
+    'del-ex'({ ex, b }) {
       if (!ex) return;
-      if (!confirm(`Remove ${ex.name}? Logged sets stay in history.`)) return;
+      if (!confirmTap(b, 'Tap again to remove')) return;
       remove('exercises', ex.id);
       render();
     },
 
-    'del-workout'() {
+    'del-workout'({ b }) {
       const w = byId('workouts', route.id);
       if (!w) return;
-      if (!confirm(`Delete ${w.name}? Past sessions stay in history.`)) return;
+      if (!confirmTap(b, 'Tap again to delete')) return;
       remove('workouts', w.id);
       location.hash = '#/';
     },
@@ -853,7 +875,7 @@
     'del-session'({ b }) {
       const s = byId('sessions', b.dataset.id);
       if (!s) return;
-      if (!confirm('Delete this session and its sets?')) return;
+      if (!confirmTap(b, 'Tap again to delete')) return;
       remove('sessions', s.id);
       location.hash = '#/history';
     },
@@ -871,6 +893,7 @@
 
   $app.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]');
+    if (armed && armed !== b) disarm();
     if (!b || b.disabled) return;
     const exEl = b.closest('[data-ex]');
     const fn = actions[b.dataset.act];

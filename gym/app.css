@@ -494,6 +494,12 @@ select {
   font-weight: 600;
 }
 
+.armed, .edit-tools .rm.armed {
+  background: var(--danger);
+  color: #fff;
+  border-radius: 12px;
+}
+
 /* ---------- history ---------- */
 
 .list { margin-top: 18px; }

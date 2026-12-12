@@ -1,5 +1,5 @@
 /* Gym: keeps the page shell available with no signal. Data sync is handled in app.js. */
-const CACHE = 'gym-v1';
+const CACHE = 'gym-v2';
 const SHELL = ['/gym/', '/gym/app.css', '/gym/app.js', '/gym/manifest.webmanifest', '/gym/icon.svg', '/gym/icon-180.png'];
 
 // addAll stores every file or none, so the cached shell is always from one deploy.
