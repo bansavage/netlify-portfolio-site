@@ -4834,5 +4834,17 @@
   },
   "niku": {
     "ruleOut": "You pay for no rooms: the wedding requires a 4-night villa rental."
+  },
+  "hacienda_concepcion_arteaga": {
+    "stage": "asked",
+    "date": "2026-12-11",
+    "contact": {
+      "channel": "whatsapp",
+      "whatsapp": "+52 844 198 0544",
+      "email": "contacto@lahaciendaconcepcion.com",
+      "sent": "2026-12-11",
+      "status": "Dec 11 (WhatsApp): asked, for about 56 guests in 2027, whether we can bring our own taquero for an event and the rental price. Automatic reply the same minute: hotel stays by reservation; they offer a restaurant/bar, pools and spaces for social and business events; outside food and drink are not allowed in the property."
+    },
+    "quote": "WhatsApp auto-reply Dec 11: outside food and drink are prohibited in the property (\"Queda prohibido el ingreso de alimentos y bebidas al establecimiento\"); spaces for social and business events; no prices yet."
   }
 }
