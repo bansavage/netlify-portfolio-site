@@ -47,3 +47,7 @@ off the page is still a normal readable document.
 - **Welcome tips**: the `TIPS` array in `scripts/index.js`.
 
 `wedding/` is a separate set of pages and is not part of the desktop.
+
+`gym/` is a private workout tracker at `/gym` (unlisted, `noindex`), also separate from the desktop.
+It is a static page that reads and writes a Supabase project ("Workout Tracker") directly;
+`gym/schema.sql` is the database setup. Changes are saved on the phone first and synced when there is signal.

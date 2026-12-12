@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Gym</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gym">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="/gym/manifest.webmanifest">
+<link rel="icon" href="/gym/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/gym/icon-180.png">
+<link rel="stylesheet" href="/gym/app.css">
+</head>
+<body>
+<main id="app" aria-live="off"></main>
+
+<div id="timer" hidden role="timer" aria-label="Rest timer">
+  <div class="t-pill">
+    <div class="t-fill"></div>
+    <button type="button" class="t-btn" data-t="-15" aria-label="15 seconds less">−15</button>
+    <div class="t-main">
+      <div class="t-time">0:00</div>
+      <div class="t-label"></div>
+    </div>
+    <button type="button" class="t-btn" data-t="15" aria-label="15 seconds more">+15</button>
+    <button type="button" class="t-btn t-skip" data-t="skip">Skip</button>
+  </div>
+</div>
+
+<div id="status" hidden role="status"></div>
+
+<noscript><p style="padding:24px;font:17px system-ui">This page needs JavaScript.</p></noscript>
+<script src="/gym/app.js" defer></script>
+</body>
+</html>
