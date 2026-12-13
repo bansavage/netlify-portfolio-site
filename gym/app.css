@@ -140,7 +140,7 @@ h1 {
   gap: 12px;
   min-height: 84px;
   padding: 16px 14px 16px 18px;
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: 18px;
   transition: background .15s, transform .15s;
 }
@@ -389,7 +389,7 @@ select {
 .edit-list { margin-top: 26px; display: grid; gap: 10px; }
 
 .edit-ex {
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: 16px;
   padding: 10px;
 }
