@@ -7949,8 +7949,8 @@
       "short": "Quinta LunAzul",
       "groupLabel": "Saltillo & Monterrey",
       "state": "Coahuila",
-      "town": "Saltillo area",
-      "place": "Saltillo area, Coahuila",
+      "town": "Arteaga",
+      "place": "Arteaga, Coahuila",
       "lat": 25.4232,
       "lng": -101.0053,
       "loc_precision": "town",
@@ -8098,7 +8098,8 @@
           "",
           "heaters"
         ]
-      ]
+      ],
+      "place_hint": "Francisco Coss 101 Sur, Casino Country, San Pedro (Google Maps)"
     },
     {
       "key": "quinta_real_monterrey",
