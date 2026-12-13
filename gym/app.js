@@ -437,8 +437,36 @@
     tick();
   };
 
+  // The bar is one continuous animation to the end time, not redrawn per tick.
+  // It restarts only when the timer changes or the page returns to the foreground.
+  let fillAnim = null;
+  let fillKey = '';
+
+  const glide = (resync) => {
+    const key = timer ? `${timer.startedAt}:${timer.endsAt}` : '';
+    if (key === fillKey && !resync) return;
+    fillKey = key;
+    const m = /^matrix\(([^,]+)/.exec(getComputedStyle($tFill).transform);
+    const from = m ? Number(m[1]) : 0;
+    if (fillAnim) { fillAnim.cancel(); fillAnim = null; }
+    if (!timer) return;
+    const now = Date.now();
+    const left = timer.endsAt - now;
+    if (left <= 0) return; // the bar is hidden once rest is over
+    const span = Math.max(1, timer.endsAt - timer.startedAt);
+    const ease = Math.min(300, left / 2); // slide to the new position after −15 / +15
+    const at = Math.min(1, Math.max(0, (now + ease - timer.startedAt) / span));
+    fillAnim = $tFill.animate([
+      { transform: `scaleX(${from})`, offset: 0, easing: 'ease-out' },
+      { transform: `scaleX(${at})`, offset: ease / left, easing: 'linear' },
+      { transform: 'scaleX(1)', offset: 1 },
+    ], { duration: left, fill: 'forwards' });
+    fillAnim.startTime = document.timeline.currentTime; // start now, not on a later frame
+  };
+
   const tick = () => {
     if (!timer) {
+      glide();
       if (!$timer.hidden) { $timer.hidden = true; document.body.classList.remove('has-timer'); }
       return;
     }
@@ -450,8 +478,7 @@
     $timer.classList.toggle('over', over);
     $tTime.textContent = over ? 'Go' : clock(Math.ceil(leftMs / 1000));
     $tLabel.textContent = over ? `Rested ${clock((now - timer.startedAt) / 1000)}` : `Rest · ${timer.label}`;
-    const span = Math.max(1, timer.endsAt - timer.startedAt);
-    $tFill.style.transform = `scaleX(${over ? 1 : Math.min(1, Math.max(0, (now - timer.startedAt) / span))})`;
+    glide();
     if (over && !timer.buzzed) {
       timer.buzzed = true;
       saveTimer();
@@ -566,12 +593,11 @@
           if (p) { wPh = fmtW(p.weight); rPh = p.reps == null ? '' : String(p.reps); }
           const above = mine.find((s) => s.set_number === n - 1);
           const pAbove = prev[n - 1];
-          if (above && above.weight == null) {
-            if (wPh) { wPh = ''; rPh = ''; } // bodyweight today: do not suggest last time's load
-          } else if (above) {
-            if (!p) wPh = fmtW(above.weight);
-            else if (pAbove && Number(pAbove.weight) === Number(p.weight) && Number(above.weight) !== Number(pAbove.weight)) { wPh = fmtW(above.weight); rPh = ''; }
-          }
+          // No history, or a different load than last time: carry the set above down.
+          const carry = above && (!p
+            || (above.weight == null ? p.weight != null
+              : pAbove && Number(pAbove.weight) === Number(p.weight) && Number(above.weight) !== Number(pAbove.weight)));
+          if (carry) { wPh = fmtW(above.weight); rPh = above.reps == null ? '' : String(above.reps); }
         }
         const wVal = done ? fmtW(done.weight) : (d.w || '');
         const rVal = done ? String(done.reps) : (d.r || '');
@@ -1022,6 +1048,7 @@
     if (document.visibilityState !== 'visible') return;
     if (drafts.day !== dayKey()) { drafts = { day: dayKey(), rows: {} }; saveDrafts(); }
     if (actx && actx.state !== 'running') { try { const p = actx.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* needs a tap */ } }
+    glide(true);
     if (timer) { armBeep(); if (timer.endsAt > Date.now()) holdWake(true); }
     tick();
     if (outbox.length) kick();
