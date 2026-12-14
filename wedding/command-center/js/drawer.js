@@ -52,7 +52,7 @@ export function costTable(r, which) {
   }).join("");
   body += `<tr class="tot"><td>Wedding day, ${P.n} guests</td><td class="n">${num(P.mxn)}</td><td class="n">${usd(P.usd)}</td></tr>`;
   const w = S.cfg.weekend;
-  if (w.welcome.on) body += `<tr class="sub"><td>Welcome dinner (MXN ${num(w.welcome.pp)} a guest)</td><td class="n">${num(P.welcome)}</td><td class="n">${usd(P.welcome / fx)}</td></tr>`;
+  if (w.welcome.on) body += `<tr class="sub"><td>Welcome dinner (${w.welcome.guests > 0 ? `${num(w.welcome.guests)} people, ` : ""}MXN ${num(w.welcome.pp)} a guest)</td><td class="n">${num(P.welcome)}</td><td class="n">${usd(P.welcome / fx)}</td></tr>`;
   if (w.brunch.on) body += `<tr class="sub"><td>Recalentado brunch (MXN ${num(w.brunch.pp)} a guest)</td><td class="n">${num(P.brunch)}</td><td class="n">${usd(P.brunch / fx)}</td></tr>`;
   if (w.rooms.on) body += `<tr class="sub"><td>${w.rooms.count} covered rooms × ${w.rooms.nights} nights</td><td class="n">${num(P.roomsUsd * fx)}</td><td class="n">${usd(P.roomsUsd)}</td></tr>`;
   if (w.flights.on) body += `<tr class="sub"><td>Flights we cover</td><td class="n">${num(P.flightsUsd * fx)}</td><td class="n">${usd(P.flightsUsd)}</td></tr>`;

@@ -82,8 +82,9 @@ export const DEFAULT_CONFIG = {
   couple: "Kyle & Daina",
   altDates: ["2027-11-06"], // other dates we would consider; any day can be the wedding date
   date: "2027-11-13",
-  rules: 56,
-  tacosMain: 1, // Kyle, Nov 30, 2026: 56 guests in total, and the couple pays for no rooms and no flights
+  rules: 56, // Kyle, Nov 30, 2026: 56 guests in total, and the couple pays for no rooms and no flights
+  tacosMain: 1,
+  norte85: 1, // Kyle, Dec 13, 2026: 85 guests at every Saltillo and Monterrey venue (his guest list); 56 elsewhere
   guests: { invited: 125, expected: 56, low: 56, high: 56, plan: 56, teens: "16 and 13" },
   budget: { target: 20000, ceiling: 30000 },
   fx: 18.45, // the rate in use; set from fxMode at boot
@@ -97,13 +98,13 @@ export const DEFAULT_CONFIG = {
   weights: { setting: 40, cost: 30, beds: 20, access: 10 }, // the couple's four tests, in their order (Oct 23)
   // Saltillo & Monterrey: a wedding near Daina's family, ranked on the venue itself, never rooms (Oct 27)
   norte: {
-    guests: { low: 56, plan: 56, high: 56 },
+    guests: { low: 85, plan: 85, high: 85 },
     weights: { setting: 70, cost: 30, near: 0 }, // Kyle, Oct 27: setting and cost only
     tacoRate: 0, // MXN a guest; superseded by tacoFlatUsd
     tacoFlatUsd: 2000, // Kyle, Dec 11, 2026: his favorite Saltillo taqueros cater the whole taquiza for about US$2,000
   },
   weekend: {
-    welcome: { on: true, pp: 700 },
+    welcome: { on: true, pp: 700, guests: 19 }, // Kyle, Dec 13, 2026: close family only, 17 plus the couple
     brunch: { on: true, pp: 350 },
     rooms: { on: false, count: 4, nights: 3 },
     flights: { on: false, usd: 4000 },

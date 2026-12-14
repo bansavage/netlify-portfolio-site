@@ -2058,7 +2058,8 @@
         "Their email Oct 28: extra hour MXN 15,000 for 100 guests, never past 1 a.m.; scaled to 110 (about MXN 33,000). Sunset is about 6 p.m. in November, so a 7 p.m. start would be after dark",
         "venue",
         {
-          "56": 30000
+          "56": 30000,
+          "85": 30000
         }
       ],
       [
@@ -2358,7 +2359,8 @@
         "Their WhatsApp, Oct 29",
         "venue",
         {
-          "56": 2688
+          "56": 2688,
+          "85": 4080
         }
       ],
       [

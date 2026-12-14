@@ -60,6 +60,13 @@ function fiftySix(cfg, saved) {
   cfg.rules = 56;
 }
 
+// Kyle, Dec 13, 2026: far more of the guest list can come to Saltillo, so that tab plans for 85.
+function norte85(cfg, saved) {
+  if (saved && saved.norte85) return;
+  cfg.norte.guests = { ...DEFAULT_CONFIG.norte.guests };
+  cfg.norte85 = 1;
+}
+
 // Kyle, Dec 11, 2026: tacos are the main course with a few street-food sides, not a buffet with a
 // taco station; his Saltillo taqueros cost about US$2,000 flat. Untouched cards follow once.
 function tacosMain(cfg, saved) {
@@ -105,6 +112,7 @@ function load() {
     bumpNorteWeights(s.cfg);
     partialBar(s.cfg);
     fiftySix(s.cfg, d.cfg);
+    norte85(s.cfg, d.cfg);
     tacosMain(s.cfg, d.cfg);
     if (!Array.isArray(s.cfg.vision) || !s.cfg.vision.length) s.cfg.vision = clone(DEFAULT_CONFIG.vision);
     s.venues = d.venues || {};
@@ -172,6 +180,7 @@ export function importState(text) {
   migrateDates(S.cfg, d.cfg);
   dropTaqWeight(S.cfg);
   fiftySix(S.cfg, d.cfg);
+  norte85(S.cfg, d.cfg);
   tacosMain(S.cfg, d.cfg);
   if (!Array.isArray(S.cfg.vision) || !S.cfg.vision.length) S.cfg.vision = clone(DEFAULT_CONFIG.vision);
   S.venues = d.venues || {};

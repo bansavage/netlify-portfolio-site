@@ -72,7 +72,7 @@ export function priceVenue(v, cfg, n, state) {
   const usd = Math.round(mxn / cfg.fx);
 
   const w = cfg.weekend;
-  const welcome = w.welcome.on ? w.welcome.pp * n : 0;
+  const welcome = w.welcome.on ? w.welcome.pp * (+w.welcome.guests > 0 ? +w.welcome.guests : n) : 0;
   const brunch = w.brunch.on ? w.brunch.pp * n : 0;
   const rooms = w.rooms.on ? ((v.rooms_usd || 0) * (w.rooms.count * w.rooms.nights)) / 12 : 0;
   const flights = w.flights.on ? +w.flights.usd || 0 : 0;
